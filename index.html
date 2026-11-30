@@ -6,15 +6,17 @@
     <meta name="description" content="Portfolio and resume website for Jaeden Servantez.">
     <title>Jaeden Servantez | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body id="top">
 <header class="site-header">
     <div class="header-inner">
-        <div class="brand"><p class="eyebrow">STUDENT PORTFOLIO</p><h1>Jaeden Servantez</h1></div>
+        <div class="brand"><p class="eyebrow">STUDENT PORTFOLIO</p><h1>Jaeden Servantez</h1><p id="time-greeting" class="time-greeting" aria-live="polite"></p></div>
         <nav aria-label="Main navigation">
             <a class="active" href="index.html">Home</a>
             <a href="hobbies.html">Hobbies</a>
             <a href="#contact">Contact</a>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Turn on dark mode</button>
         </nav>
     </div>
 </header>
@@ -51,15 +53,32 @@
     <section id="projects" class="content-section projects-section">
         <div class="section-heading"><div><p class="eyebrow">SELECTED COURSEWORK</p><h2>Project Gallery</h2></div><p>Examples of the kinds of projects and skills I am practicing.</p></div>
         <div class="project-grid">
-            <a class="project-link project-featured-link" href="index.html#top" aria-label="Open the personal portfolio home page"><article class="project-card project-featured"><span class="project-number">01</span><div><h3>Personal Portfolio</h3><p>A multi-page portfolio built with semantic HTML and a shared stylesheet.</p><span class="tag">HTML · CSS</span><span class="project-cta">Open portfolio →</span></div></article></a>
-            <a class="project-link" href="README.md" aria-label="Read about the responsive layout project"><article class="project-card"><span class="project-number">02</span><div><h3>Responsive Layout</h3><p>A practice layout using Flexbox, Grid, and media queries for different screens.</p><span class="tag">Responsive design</span><span class="project-cta">View project notes →</span></div></article></a>
-            <a class="project-link" href="hobbies.html" aria-label="Open the hobbies page"><article class="project-card"><span class="project-number">03</span><div><h3>Hobbies Page</h3><p>A page sharing personal interests and how they shape my life outside class.</p><span class="tag">Content design</span><span class="project-cta">Open hobbies page →</span></div></article></a>
-            <a class="project-link" href="#contact" aria-label="Go to the contact form"><article class="project-card"><span class="project-number">04</span><div><h3>Contact Form</h3><p>An accessible form with clear labels and built-in browser validation.</p><span class="tag">Usability</span><span class="project-cta">Go to contact form →</span></div></article></a>
+            <article class="project-card project-featured interactive-card" tabindex="0" role="button" aria-expanded="false" data-details="This is the main website I use to share my education, skills, coursework, and interests. It combines semantic HTML with a responsive CSS layout."><span class="project-number">01</span><div><h3>Personal Portfolio</h3><p>A multi-page portfolio built with semantic HTML and a shared stylesheet.</p><span class="tag">HTML · CSS</span><span class="project-cta">Select to see more</span><p class="card-details" hidden></p></div></article>
+            <article class="project-card interactive-card" tabindex="0" role="button" aria-expanded="false" data-details="I used Flexbox for navigation and flexible content, CSS Grid for the project gallery, and media queries to adapt the site to tablet and phone screens."><span class="project-number">02</span><div><h3>Responsive Layout</h3><p>A practice layout using Flexbox, Grid, and media queries for different screens.</p><span class="tag">Responsive design</span><span class="project-cta">Select to see more</span><p class="card-details" hidden></p></div></article>
+            <article class="project-card interactive-card" tabindex="0" role="button" aria-expanded="false" data-details="Football has been a big part of my life for a long time. My hobbies page also talks about soccer, hiking, and learning about technology."><span class="project-number">03</span><div><h3>Hobbies Page</h3><p>A page sharing personal interests and how they shape my life outside class.</p><span class="tag">Personal interests</span><span class="project-cta">Select to see more</span><p class="card-details" hidden></p></div></article>
+            <article class="project-card interactive-card" tabindex="0" role="button" aria-expanded="false" data-details="The contact section includes labeled fields, required information, email validation, a reason dropdown, and a message area. It is a front-end demonstration and does not send messages."><span class="project-number">04</span><div><h3>Contact Form</h3><p>An accessible form with clear labels and built-in browser validation.</p><span class="tag">Usability</span><span class="project-cta">Select to see more</span><p class="card-details" hidden></p></div></article>
         </div>
     </section>
     <section class="content-section">
         <h2>Achievements</h2>
         <ul class="achievement-list"><li>Completed introductory HTML5 web development projects.</li><li>Built a multi-page website using relative file paths.</li><li>Completed coursework involving technology, business, and statistics.</li></ul>
+    </section>
+
+    <section class="content-section goals-section" aria-labelledby="goals-heading">
+        <h2 id="goals-heading">My Development Goals</h2>
+        <p>Add a goal you want to work on. You can remove it when you finish.</p>
+        <div class="goal-entry">
+            <label for="goal-input">New goal</label>
+            <input type="text" id="goal-input" placeholder="Example: Practice JavaScript" maxlength="80">
+            <button type="button" class="button button-primary" id="add-goal">Add Goal</button>
+        </div>
+        <p id="goal-feedback" class="goal-feedback" role="status" aria-live="polite"></p>
+        <ul id="goal-list" class="goal-list" aria-label="My development goals"></ul>
+    </section>
+    <section class="content-section like-section">
+        <h2>Support My Portfolio</h2>
+        <p>If you like the site, you can leave a like.</p>
+        <button type="button" id="like-button" class="button button-secondary">Likes: <span id="like-count">0</span></button>
     </section>
 
     <section id="contact" class="content-section contact-section" aria-labelledby="contact-heading">
@@ -93,6 +112,7 @@
                 <label for="message">Message</label>
                 <textarea id="message" name="message" rows="6" minlength="10" maxlength="1000" required></textarea>
                 <small>Please enter at least 10 characters.</small>
+                <p id="character-count" class="character-count" aria-live="polite">0 / 1000 characters</p>
             </div>
             <div class="form-field form-field-wide">
                 <button class="button button-primary" type="submit">Send Message</button>
@@ -104,14 +124,6 @@
 
 </main>
 <footer><p>Jaeden Servantez | © 2026 | Educational practice website</p></footer>
-<script>
-    const contactForm = document.getElementById("contact-form");
-    const formStatus = document.getElementById("form-status");
-    contactForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        formStatus.textContent = "Your entries passed the browser checks. This demonstration form does not send or save messages.";
-        contactForm.reset();
-    });
-</script>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">↑ Top</button>
 </body>
 </html>
